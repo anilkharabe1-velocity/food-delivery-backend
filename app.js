@@ -1,4 +1,6 @@
 import express from "express";
+import userRoute from "./modules/users/user.router.js";
+import authRoute from "./modules/auth/auth.router.js";
 
 const app = express();
 
@@ -11,5 +13,8 @@ app.get("/health", (req, res) => {
     message: "everything is fine",
   });
 });
+
+app.use("/user", userRoute);
+app.use("/auth", authRoute);
 
 export default app;

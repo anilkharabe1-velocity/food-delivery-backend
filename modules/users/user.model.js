@@ -41,5 +41,13 @@ const userSchema = new mongoose.Schema({
   address: { type: [addressSchema], default: [] },
 });
 
+// this code will never send a password hash in API response
+userSchema.set("toJSON", {
+  transform(doc, ret) {
+    delete doc.passwordHash;
+    return ret;
+  },
+});
+
 const User = mongoose.model("User", userSchema);
 export default User;
