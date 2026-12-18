@@ -1,5 +1,6 @@
 import express from "express";
 import userRoute from "./modules/users/user.router.js";
+import restaurantRoute from "./modules/restaurant/restaurant.router.js";
 import authRoute from "./modules/auth/auth.router.js";
 
 const app = express();
@@ -16,5 +17,6 @@ app.get("/health", (req, res) => {
 
 app.use("/user", userRoute);
 app.use("/auth", authRoute);
+app.use("/restaurant", restaurantRoute);
 
 export default app;
