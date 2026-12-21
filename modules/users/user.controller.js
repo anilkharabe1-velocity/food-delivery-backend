@@ -3,7 +3,6 @@ import {
   createUserService,
   getAllUserService,
   getUserByIdService,
-  getUserByEmailService,
   updateUserByIdService,
   deleteUserByIdService,
 } from "./user.service.js";
@@ -11,6 +10,8 @@ import {
 const ACCEPTABLE_ROLES = ["customer", "owner"];
 
 export const registerUser = async (req, res) => {
+  // throw Error("some error");
+
   try {
     const { password, role } = req.body;
     // encrypt

@@ -19,4 +19,14 @@ app.use("/user", userRoute);
 app.use("/auth", authRoute);
 app.use("/restaurant", restaurantRoute);
 
+// after all the routes
+
+app.use((err, req, res, next) => {
+  console.log("error", err);
+  res.status(500).json({
+    success: false,
+    message: "some issue",
+  });
+});
+
 export default app;
