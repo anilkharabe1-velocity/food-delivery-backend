@@ -2,6 +2,7 @@ import express from "express";
 import userRoute from "./modules/users/user.router.js";
 import restaurantRoute from "./modules/restaurant/restaurant.router.js";
 import authRoute from "./modules/auth/auth.router.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
@@ -21,12 +22,6 @@ app.use("/restaurant", restaurantRoute);
 
 // after all the routes
 
-app.use((err, req, res, next) => {
-  console.log("error", err);
-  res.status(500).json({
-    success: false,
-    message: "some issue",
-  });
-});
+app.use(errorHandler);
 
 export default app;
