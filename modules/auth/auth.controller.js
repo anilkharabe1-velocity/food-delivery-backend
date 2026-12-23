@@ -1,34 +1,27 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import User from "../users/user.model.js";
+import { HttpError } from "../common/errors.js";
+import { getUserByEmailService } from "../users/user.service.js";
 
 export const login = async (req, res) => {
   const { email, password } = req.body;
 
   if (typeof email !== "string" || typeof password !== "string") {
-    return res.status(401).json({
-      message: "Email and password is required",
-    });
+    throw new HttpError(401, "Email and password is required");
   }
 
-  const user = await User.findOne({ email: email });
+  const user = await getUserByEmailService(email);
 
   if (!user) {
-    return res.status(401).json({
-      message: "Invalid email or password",
-    });
+    throw new HttpError(401, "Invalid email or password");
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
 
-  console.log("isPasswordValid", isPasswordValid);
-
   // wrong password
   if (!isPasswordValid) {
-    return res.status(401).json({
-      message: "Invalid email or password",
-    });
+    throw new HttpError(401, "Invalid email or password");
   }
 
   // login successfull: now create a jwt token
@@ -45,10 +38,10 @@ export const login = async (req, res) => {
     },
   );
 
-  res.status(200).json({
-    status: true,
-    message: "login successfully",
+  const data = {
     token,
     user,
-  });
+  };
+
+  res.success(data, { message: "login successfully" });
 };

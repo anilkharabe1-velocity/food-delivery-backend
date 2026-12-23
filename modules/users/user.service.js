@@ -11,6 +11,9 @@ export const getAllUserService = async (query) => {
 
 export const createUserService = async (data) => await User.insertOne(data);
 
+export const getUserByEmailService = async (email) =>
+  await User.findOne({ email });
+
 export const getUserByIdService = async (id) =>
   await User.findById(id).select("-passwordHash");
 

@@ -9,18 +9,22 @@ import {
   updateRestaurantById,
   deleteRestaurantById,
 } from "./restaurant.controller.js";
+import validateObjectId from "../../middleware/validateObjectId.js";
 
 const router = Router();
 
+const validateId = validateObjectId("Restaurant");
+
 router.post("/", authMiddleware, authorize("owner", "admin"), createRestaurant);
 router.get("/", getRestaurants);
-router.get("/:id", getRestaurantById);
+router.get("/:id", validateId, getRestaurantById);
 
 router.patch(
   "/:id",
   authMiddleware,
   authorize("owner", "admin"),
   authorizedResOnwerMiddleware,
+  validateId,
   updateRestaurantById,
 );
 
@@ -29,6 +33,7 @@ router.delete(
   authMiddleware,
   authorize("owner", "admin"),
   authorizedResOnwerMiddleware,
+  validateId,
   deleteRestaurantById,
 );
 
