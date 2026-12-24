@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const menuItemSchema = new mongoose.Schema({
-  restautantId: {
+  restaurantId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Restaurant",
     required: true,
