@@ -2,7 +2,7 @@ import "dotenv/config";
 import bcrypt from "bcrypt";
 import User from "../modules/users/user.model.js";
 import Restaurant from "../modules/restaurant/restaurant.model.js";
-import MenuItem from "../modules/menu/menuItem.model.js";
+import MenuItem from "../modules/menuItem/menuItem.model.js";
 import Order from "../modules/orders/order.model.js";
 import Cart from "../modules/cart/cart.model.js";
 import { connectDB, disconnectDB } from "../config/db.js";
@@ -14,7 +14,7 @@ async function seed() {
   const password = "Password@123";
   const encryptedPassword = await bcrypt.hash(password, 10);
 
-  const [owner] = await User.create([
+  const [owner, customer] = await User.create([
     {
       name: "Sample Name",
       email: "sample@gmail.com",
@@ -30,8 +30,24 @@ async function seed() {
       ],
       role: "owner",
     },
+    {
+      name: "Shweta Singh",
+      email: "shweta@gmail.com",
+      phone: "9287671234",
+      passwordHash: encryptedPassword,
+      address: [
+        {
+          street: "Karve Nagar",
+          city: "Pune",
+          state: "Maharashtra",
+          pincode: "823754",
+        },
+      ],
+      role: "customer",
+    },
   ]);
   console.log("owner", owner);
+  console.log("customer", customer);
 
   await Restaurant.deleteMany();
   const [udupi] = await Restaurant.create([
@@ -54,7 +70,7 @@ async function seed() {
   await MenuItem.deleteMany();
   const [menuItem] = await MenuItem.create([
     {
-      restautantId: udupi._id,
+      restaurantId: udupi._id,
       category: "South Indian",
       name: "Idali",
       description: "Delicious South Indian breakfast item",
@@ -102,6 +118,16 @@ async function seed() {
         {
           menuItemId: menuItem._id,
           qty: 2,
+        },
+      ],
+    },
+    {
+      userId: customer._id,
+      restaurantId: udupi._id,
+      items: [
+        {
+          menuItemId: menuItem._id,
+          qty: 5,
         },
       ],
     },

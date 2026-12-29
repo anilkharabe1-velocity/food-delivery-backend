@@ -3,6 +3,7 @@ import userRoute from "./modules/users/user.router.js";
 import restaurantRoute from "./modules/restaurant/restaurant.router.js";
 import menuItemRoute from "./modules/menuItem/menuItem.router.js";
 import authRoute from "./modules/auth/auth.router.js";
+import cartRoute from "./modules/cart/cart.router.js";
 import errorHandler from "./middleware/errorHandler.js";
 import responseHandler from "./middleware/responseHandler.js";
 const app = express();
@@ -22,6 +23,7 @@ app.use("/user", userRoute);
 app.use("/auth", authRoute);
 app.use("/restaurant", restaurantRoute);
 app.use("/menuitem", menuItemRoute);
+app.use("/cart", cartRoute);
 
 // after all the routes
 // application-level middleware
