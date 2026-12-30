@@ -13,13 +13,11 @@ const authMiddleware = (req, res, next) => {
   }
 
   const token = bearerToken.split(" ")[1];
-  console.log(token);
 
   try {
     const decodedJson = jwt.verify(token, process.env.JWT_SECRET);
 
     req.user = decodedJson;
-    console.log("decodedJson", decodedJson);
 
     next();
   } catch (error) {
