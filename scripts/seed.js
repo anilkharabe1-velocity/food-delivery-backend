@@ -80,6 +80,17 @@ async function seed() {
         "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/idli-recipe.jpg",
       rating: 4.5,
     },
+    {
+      restaurantId: udupi._id,
+      category: "South Indian",
+      name: "Dosa",
+      description: "Delicious South Indian breakfast item",
+      price: 100,
+      isVeg: true,
+      imgURL:
+        "https://media-cdn2.greatbritishchefs.com/media/cqfbszpf/pali-hill0064-selects.whqc_1800x1200q90.webp",
+      rating: 4.5,
+    },
   ]);
   console.log("menuItem", menuItem);
 
@@ -111,16 +122,16 @@ async function seed() {
 
   await Cart.deleteMany();
   const [cart] = await Cart.create([
-    {
-      userId: owner._id,
-      restaurantId: udupi._id,
-      items: [
-        {
-          menuItemId: menuItem._id,
-          qty: 2,
-        },
-      ],
-    },
+    // {
+    //   userId: owner._id,
+    //   restaurantId: udupi._id,
+    //   items: [
+    //     {
+    //       menuItemId: menuItem._id,
+    //       qty: 2,
+    //     },
+    //   ],
+    // },
     {
       userId: customer._id,
       restaurantId: udupi._id,

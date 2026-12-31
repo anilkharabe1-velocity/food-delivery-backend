@@ -5,6 +5,7 @@ import {
   clearCart,
   updateCartItem,
   deleteCartItem,
+  addCartItem,
 } from "./cart.controller.js";
 
 const router = Router();
@@ -13,6 +14,7 @@ const router = Router();
 router.use(authMiddleware);
 
 router.get("/", getCart);
+router.post("/items", addCartItem);
 router.delete("/", clearCart);
 router.patch("/items/:itemId", updateCartItem);
 router.delete("/items/:itemId", deleteCartItem);

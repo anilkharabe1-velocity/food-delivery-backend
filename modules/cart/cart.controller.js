@@ -4,11 +4,16 @@ import {
   clearCartService,
   updateCartItemService,
   deleteCartItemService,
+  addCartItemService,
 } from "./cart.service.js";
 
 export const getCart = async (req, res) => {
   // res.success();
   res.success(await getCartService(req.user.id));
+};
+
+export const addCartItem = async (req, res) => {
+  res.success(await addCartItemService(req.user.id, req.body));
 };
 
 export const clearCart = async (req, res) => {
